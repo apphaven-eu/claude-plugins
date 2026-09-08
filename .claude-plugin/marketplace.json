@@ -9,7 +9,7 @@
       "name": "apphaven",
       "source": "./plugins/apphaven",
       "description": "Read-only AppHaven integration for coding agents: deployment status, build/container/crash logs, and apphaven.yaml authoring + validation via the apphaven CLI.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": { "name": "AppHaven", "url": "https://www.apphaven.eu" },
       "homepage": "https://docs.apphaven.eu/agent-integration",
       "keywords": ["apphaven", "deploy", "hosting", "paas", "logs", "manifest"]
