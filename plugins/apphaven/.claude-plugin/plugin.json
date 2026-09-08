@@ -1,7 +1,11 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "apphaven",
-  "description": "Read-only AppHaven integration for coding agents: deployment status, build/container/crash logs, and apphaven.yaml authoring + validation via the apphaven CLI.",
-  "version": "0.2.0",
+  "displayName": "AppHaven",
+  "version": "1.0.0",
+  "description": "Inspect AppHaven deployments, logs, variables, and security findings from Claude Code, and create or validate apphaven.yaml manifests. Remote platform access is read-only.",
   "author": { "name": "AppHaven", "url": "https://www.apphaven.eu" },
-  "homepage": "https://docs.apphaven.eu/agent-integration"
+  "homepage": "https://docs.apphaven.eu/agent-integration",
+  "repository": "https://github.com/apphaven-eu/claude-plugins/tree/main/plugins/apphaven",
+  "keywords": ["apphaven", "deployment", "hosting", "paas", "devops", "logs", "security", "postgres"]
 }

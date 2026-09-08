@@ -1,5 +1,7 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "apphaven",
+  "description": "AppHaven's own Claude Code plugin marketplace. Plugins for working with apps hosted on AppHaven from Claude Code.",
   "owner": {
     "name": "AppHaven",
     "url": "https://www.apphaven.eu"
@@ -8,11 +10,12 @@
     {
       "name": "apphaven",
       "source": "./plugins/apphaven",
-      "description": "Read-only AppHaven integration for coding agents: deployment status, build/container/crash logs, and apphaven.yaml authoring + validation via the apphaven CLI.",
-      "version": "0.2.0",
+      "description": "Inspect AppHaven deployments, logs, variables, and security findings from Claude Code, and create or validate apphaven.yaml manifests. Remote platform access is read-only.",
+      "version": "1.0.0",
       "author": { "name": "AppHaven", "url": "https://www.apphaven.eu" },
       "homepage": "https://docs.apphaven.eu/agent-integration",
-      "keywords": ["apphaven", "deploy", "hosting", "paas", "logs", "manifest"]
+      "repository": "https://github.com/apphaven-eu/claude-plugins/tree/main/plugins/apphaven",
+      "keywords": ["apphaven", "deployment", "hosting", "paas", "devops", "logs", "security", "postgres"]
     }
   ]
 }

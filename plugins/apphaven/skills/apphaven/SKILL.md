@@ -23,7 +23,9 @@ so you can run it freely.
 
 ## Setup (drive it end to end)
 
-1. `apphaven version` — if the CLI is missing, install it (pick by shell):
+1. `apphaven version` — if the CLI is missing, install it. The installer downloads a binary from
+   the CLI's GitHub releases, so show the user the command and get their OK before running it
+   (pick by shell):
    - Linux/macOS/WSL: `curl -fsSL https://raw.githubusercontent.com/apphaven-eu/cli/main/install.sh | sh`
    - Windows PowerShell: `irm https://raw.githubusercontent.com/apphaven-eu/cli/main/install.ps1 | iex`
 2. Run `apphaven login` — but first tell the user: *"a browser tab will open on auth.apphaven.eu
@@ -51,18 +53,19 @@ installed CLI disagree.
 |---|---|
 | `apphaven projects` / `apps` | What exists, and the ids/names other commands take |
 | `apphaven app <name>` | One overview: source repo/branch config, URLs, per-branch deployments |
-| `apphaven status <app>` | Deployment phase (`Pending`/`Running`/`Stopped`/`Failed`), branch, URL; `--wait` blocks until Running/Failed |
+| `apphaven status <app>` | Deployment phase (`Pending`/`Running`/`Stopped`/`Failed`), branch, URL; `--wait` blocks until Running/Failed (`--wait-timeout`, default 10m) |
 | `apphaven builds <app>` | Build history: branch, commit, outcome, duration |
 | `apphaven build-log <app> [buildId]` | Build log (defaults to the latest build) |
-| `apphaven logs <app> --service <svc>` | Container output; `--tail`, `--since`, `--follow` |
-| `apphaven crash-log <app>` | Captured output of a failed deployment's containers |
+| `apphaven logs <app> --service <svc>` | Container output; `--tail`, `--since`, `--until`, `--follow`; `--branch` picks a preview deployment (default: newest) |
+| `apphaven crash-log <app>` | Captured output of a failed deployment's containers; `--branch` as above |
 | `apphaven variables <app>` | Variable names + non-secret values (secrets always masked) |
-| `apphaven events <app>` | Activity timeline: deploys, build outcomes, config changes |
-| `apphaven vulns <app>` | Vulnerability findings from the latest security scan per service, with the version to update to; `--history` for past scans |
+| `apphaven events <app>` | Activity timeline: deploys, build outcomes, config changes; `--limit N` |
+| `apphaven vulns <app>` | Vulnerability findings from the latest security scan per service, with the version to update to; `--history` for past scans, `--scan <id>` for one of them |
 | `apphaven validate [file]` | Validate `apphaven.yaml` (defaults to ./apphaven.yaml) |
 | `apphaven docs [topic]` | Deep links into the documentation |
 
-If an app name is ambiguous, pass `--project <name>`.
+If an app name is ambiguous, pass `--project <name>`. `apphaven logout` revokes the grant and
+deletes the stored credentials; only run it when the user asks.
 
 ## Debugging playbook (in order)
 
