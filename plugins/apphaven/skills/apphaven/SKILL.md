@@ -23,11 +23,12 @@ so you can run it freely.
 
 ## Setup (drive it end to end)
 
-1. `apphaven version` — if the CLI is missing, install it. The installer downloads a binary from
-   the CLI's GitHub releases, so show the user the command and get their OK before running it
+1. `apphaven version` — if the CLI is missing, install it with the installer bundled in this
+   skill's `scripts/` folder. It downloads the latest binary from the CLI's GitHub releases and
+   verifies its SHA-256 checksum, so show the user the command and get their OK before running it
    (pick by shell):
-   - Linux/macOS/WSL: `curl -fsSL https://raw.githubusercontent.com/apphaven-eu/cli/main/install.sh | sh`
-   - Windows PowerShell: `irm https://raw.githubusercontent.com/apphaven-eu/cli/main/install.ps1 | iex`
+   - Linux/macOS/WSL: `sh "${CLAUDE_SKILL_DIR}/scripts/install-cli.sh"`
+   - Windows PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\scripts\install-cli.ps1"`
 2. Run `apphaven login` — but first tell the user: *"a browser tab will open on auth.apphaven.eu
    asking you to approve read-only access — approve it there."* The command prints the
    authorization URL too (in case the browser doesn't open from this shell) and blocks until the

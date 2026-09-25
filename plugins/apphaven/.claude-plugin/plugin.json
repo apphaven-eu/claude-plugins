@@ -2,10 +2,12 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "apphaven",
   "displayName": "AppHaven",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Inspect AppHaven deployments, logs, variables, and security findings from Claude Code, and create or validate apphaven.yaml manifests. Remote platform access is read-only.",
   "author": { "name": "AppHaven", "url": "https://www.apphaven.eu" },
   "homepage": "https://docs.apphaven.eu/agent-integration",
   "repository": "https://github.com/apphaven-eu/claude-plugins/tree/main/plugins/apphaven",
+  "license": "MIT",
+  "icon": "./icon.svg",
   "keywords": ["apphaven", "deployment", "hosting", "paas", "devops", "logs", "security", "postgres"]
 }
