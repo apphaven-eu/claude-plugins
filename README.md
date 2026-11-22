@@ -23,19 +23,20 @@ The same works from inside a Claude Code session:
 
 After installing, the plugin's skill walks you through the one-time setup: installing the
 [`apphaven` CLI](https://github.com/apphaven-eu/cli) and running `apphaven login` (a browser
-approval on `auth.apphaven.eu` that grants read-only access). Setup docs:
+approval on `auth.apphaven.eu` that grants reads and proposal submission). Setup docs:
 <https://docs.apphaven.eu/agent-integration>.
 
 ## What the plugin does
 
-The **apphaven** plugin ships one skill. It gives Claude Code read-only visibility into your
+The **apphaven** plugin ships one skill. It gives Claude Code visibility into your
 AppHaven apps through the CLI — deployment status, build logs, container and crash logs,
 variable names (secret values are always masked), security scan findings, and the preview
 deployment workflow — plus guidance for writing and validating `apphaven.yaml`.
 
-Remote platform access is read-only by design: the plugin cannot deploy, restart, stop, or
-reconfigure anything on AppHaven. Deploys happen through `git push`; everything else stays with a
-human in the AppHaven console.
+The plugin submits configuration proposals and opens their review page for the human. It can
+withdraw its user's own CLI requests, but cannot approve or apply changes. Repository proposals
+are imported only from the production branch. Deploys follow the configured Git push policy.
+See the [proposal guide](https://docs.apphaven.eu/proposals).
 
 ## Repository layout
 

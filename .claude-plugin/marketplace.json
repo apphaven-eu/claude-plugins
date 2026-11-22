@@ -10,8 +10,8 @@
     {
       "name": "apphaven",
       "source": "./plugins/apphaven",
-      "description": "Inspect AppHaven deployments, logs, variables, and security findings from Claude Code, and create or validate apphaven.yaml manifests. Remote platform access is read-only.",
-      "version": "1.1.0",
+      "description": "Inspect AppHaven deployments, logs, variables, and security findings from Claude Code, and create or validate apphaven.yaml manifests. Submit configuration proposals for human review and withdraw your own pending CLI submissions.",
+      "version": "1.5.1",
       "author": { "name": "AppHaven", "url": "https://www.apphaven.eu" },
       "homepage": "https://docs.apphaven.eu/agent-integration",
       "repository": "https://github.com/apphaven-eu/claude-plugins/tree/main/plugins/apphaven",
